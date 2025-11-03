@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Anatomia do Pescoço — Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>Anatomia do Pescoço — Quiz</h1>
+            <div class="status">
+                <a href="index.html" class="link-voltar">← Início</a>
+                <span id="progress" class="chip">Questão 1/18</span>
+                <span id="score" class="chip chip-accent">Pontuação: 0</span>
+            </div>
+        </header>
+
+        <main class="quiz">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <section class="image-panel">
+                <div class="image-wrap">
+                    <img id="question-image" alt="Imagem da questão" />
+                </div>
+            </section>
+            <aside class="options-panel">
+                <div id="options" class="options"></div>
+                <div id="feedback" class="feedback" aria-live="polite"></div>
+                <button id="next-btn" class="next" disabled>Próxima</button>
+            </aside>
+        </main>
+
+        <section id="results" class="results" hidden>
+            <h2>Resultado</h2>
+            <p id="final-score"></p>
+            <button id="restart-btn" class="restart">Jogar novamente</button>
+        </section>
+
+        <footer class="footer">
+            <small>Imagens: pasta "imagens pesco" (18 itens). Jogo para estudo.</small>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

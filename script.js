@@ -150,27 +150,40 @@ restartBtn.addEventListener('click', startGame);
 function preloadImages() {
   (quizSequence.length ? quizSequence : quizData).forEach((q) => {
     const img = new Image();
+    // Tenta webp primeiro (mais leve), depois png
     img.src = encodeURI(`${q.imgBase}.webp`);
+    img.onerror = () => {
+      img.src = encodeURI(`${q.imgBase}.png`);
+    };
   });
 }
 
 function setImageWithFallback(imgElement, basePath) {
   const webpSrc = encodeURI(`${basePath}.webp`);
   const pngSrc = encodeURI(`${basePath}.png`);
+  
+  // Limpa handlers anteriores
+  imgElement.onerror = null;
+  imgElement.onload = null;
+  
+  // Tenta webp primeiro (versão mais leve)
   imgElement.onerror = function onErr() {
     if (imgElement.dataset.fallback !== 'png') {
       imgElement.dataset.fallback = 'png';
       imgElement.src = pngSrc;
     } else {
-      // evita loop infinito
+      // Evita loop infinito se ambos falharem
       imgElement.onerror = null;
+      console.warn(`Não foi possível carregar imagem: ${basePath}`);
     }
   };
+  
   imgElement.onload = function onLoad() {
-    // limpa handler após sucesso
+    // Limpa handlers após sucesso
     imgElement.onerror = null;
     imgElement.onload = null;
   };
+  
   imgElement.dataset.fallback = 'webp';
   imgElement.src = webpSrc;
 }
